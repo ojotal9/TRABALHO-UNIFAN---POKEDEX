@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0e">
+  <meta name="description" content="Explore Pokémon com dados da PokéAPI.">
+  <title>Pokédex — Campo de pesquisa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>if(location.protocol==="file:"){document.write("<script defer src=app.js><\/script>");}else{document.write("<script type=module src=app-module.js><\/script>");}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Pokédex, início"><span class="brand-mark" aria-hidden="true">◉</span> POKÉDEX <span class="brand-sub">/ CADERNO DE CAMPO</span></a>
+    <span class="top-note"><span class="live-dot"></span> GUIA DE TREINADOR</span>
+  </header>
+  <main id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">01 — GUIA DE CAMPO DIGITAL</p>
+      <h1 id="page-title">O mundo Pokémon,<br><em>ao seu alcance.</em></h1>
+      <p class="lede">Pesquise uma espécie pelo nome ou número e descubra seus tipos, habilidades e características.</p>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="pokemon-search">Nome ou número do Pokémon</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="pokemon-search" name="pokemon" type="search" placeholder="Ex.: pikachu ou 25" autocomplete="off" required>
+        <button type="submit">PESQUISAR <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="suggestions" aria-label="Sugestões">
+        <span>EXPERIMENTE</span><button type="button" data-search="bulbasaur">bulbasaur</button><button type="button" data-search="25">#025</button><button type="button" data-search="eevee">eevee</button>
+      </div>
+    </section>
+    <section class="discover-section" aria-labelledby="discover-title">
+      <div class="section-heading"><div><p class="eyebrow">02 — SELEÇÃO DO PESQUISADOR</p><h2 id="discover-title">Comece por aqui.</h2></div><span class="index-label">12 ESPÉCIES</span></div>
+      <p class="discover-intro">Escolha um Pokémon para abrir sua ficha completa.</p>
+      <div class="pokemon-grid">
+        <button class="pokemon-tile" type="button" data-search="bulbasaur"><span class="tile-number">#001</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" loading="lazy"><span class="tile-name">Bulbasaur</span></button>
+        <button class="pokemon-tile" type="button" data-search="charmander"><span class="tile-number">#004</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="" loading="lazy"><span class="tile-name">Charmander</span></button>
+        <button class="pokemon-tile" type="button" data-search="squirtle"><span class="tile-number">#007</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="" loading="lazy"><span class="tile-name">Squirtle</span></button>
+        <button class="pokemon-tile" type="button" data-search="pikachu"><span class="tile-number">#025</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" loading="lazy"><span class="tile-name">Pikachu</span></button>
+        <button class="pokemon-tile" type="button" data-search="jigglypuff"><span class="tile-number">#039</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png" alt="" loading="lazy"><span class="tile-name">Jigglypuff</span></button>
+        <button class="pokemon-tile" type="button" data-search="psyduck"><span class="tile-number">#054</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png" alt="" loading="lazy"><span class="tile-name">Psyduck</span></button>
+        <button class="pokemon-tile" type="button" data-search="gengar"><span class="tile-number">#094</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="" loading="lazy"><span class="tile-name">Gengar</span></button>
+        <button class="pokemon-tile" type="button" data-search="eevee"><span class="tile-number">#133</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="" loading="lazy"><span class="tile-name">Eevee</span></button>
+        <button class="pokemon-tile" type="button" data-search="mewtwo"><span class="tile-number">#150</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png" alt="" loading="lazy"><span class="tile-name">Mewtwo</span></button>
+        <button class="pokemon-tile" type="button" data-search="espeon"><span class="tile-number">#196</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/196.png" alt="" loading="lazy"><span class="tile-name">Espeon</span></button>
+        <button class="pokemon-tile" type="button" data-search="lugia"><span class="tile-number">#249</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="" loading="lazy"><span class="tile-name">Lugia</span></button>
+        <button class="pokemon-tile" type="button" data-search="lucario"><span class="tile-number">#448</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png" alt="" loading="lazy"><span class="tile-name">Lucario</span></button>
+      </div>
+    </section>    <section class="result-section" aria-labelledby="result-heading">
+      <div class="section-heading"><p class="eyebrow">03 — REGISTRO</p><span class="index-label">Nº <span id="record-number">---</span></span></div>
+      <h2 id="result-heading" class="sr-only">Resultado da pesquisa</h2>
+      <div id="status" class="status" role="status" aria-live="polite">Escolha uma sugestão ou pesquise um Pokémon para começar.</div>
+      <article id="pokemon-card" class="pokemon-card" hidden>
+        <div class="pokemon-art"><div class="art-grid" aria-hidden="true"></div><img id="pokemon-image" alt="" src=""><span class="art-caption">POKÉMON / <span id="art-number">---</span></span></div>
+        <div class="pokemon-info"><div class="name-line"><div><p class="eyebrow">ESPÉCIE IDENTIFICADA</p><h3 id="pokemon-name"></h3></div><span class="number-badge" id="number-badge">#000</span></div>
+          <div id="type-list" class="type-list" aria-label="Tipos"></div>
+          <p id="pokemon-flavor" class="flavor"></p>
+          <div class="facts"><div><span>ALTURA</span><strong id="pokemon-height">—</strong></div><div><span>PESO</span><strong id="pokemon-weight">—</strong></div><div><span>EXPERIÊNCIA BASE</span><strong id="pokemon-xp">—</strong></div></div>
+          <div class="abilities-wrap"><span class="fact-label">HABILIDADES</span><div id="ability-list" class="ability-list"></div></div>
+        </div>
+      </article>
+    </section>
+    <footer><span>FEITO PARA EXPLORAR.</span><span><a href="modelo-entrega.html">MODELO DE ENTREGA</a> · FONTE: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a></span></footer>
+  </main>
+</body>
+</html>
+
+
+
+
+
+
+
+

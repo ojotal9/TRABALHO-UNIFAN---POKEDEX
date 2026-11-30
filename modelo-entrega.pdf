@@ -1,0 +1,50 @@
+%PDF-1.4
+%PDF
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 6 0 R >> >> /Contents 5 0 R >>
+endobj4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj5 0 obj
+<< /Length 1770 >>
+stream
+BT /F1 9 Tf 0.18 0.34 0.22 rg 50 790 Td (PROJETO DE DESENVOLVIMENTO WEB  /  DOCUMENTO DE ENTREGA) Tj ET
+BT /F2 25 Tf 0.08 0.13 0.09 rg 50 746 Td (Relatorio do Projeto) Tj ET
+BT /F1 11 Tf 0.35 0.40 0.36 rg 50 722 Td (Aplicacao web responsiva com consumo de API REST publica) Tj ET
+0.75 0.81 0.74 RG 0.7 w 50 704 m 545 704 l S
+BT /F2 11 Tf 0.08 0.13 0.09 rg 50 676 Td (NOME COMPLETO) Tj ET
+0.70 0.75 0.68 RG 50 652 m 545 652 l S
+BT /F2 11 Tf 0.08 0.13 0.09 rg 50 615 Td (API ESCOLHIDA E PROPOSITO DO PROJETO) Tj ET
+BT /F1 11 Tf 0.17 0.20 0.17 rg 50 593 Td (A aplicacao Pokedex - Field Notes utiliza a PokeAPI, uma API REST publica com) Tj 0 -18 Td (informacoes sobre Pokemon. O usuario pode pesquisar por nome ou numero e consultar) Tj 0 -18 Td (a imagem, os tipos, uma descricao da especie, altura, peso, experiencia base e) Tj 0 -18 Td (habilidades. O projeto usa HTML semantico, CSS responsivo e JavaScript moderno,) Tj 0 -18 Td (com estados de carregamento, tratamento de erros e feedback visual.) Tj ET
+BT /F2 11 Tf 0.08 0.13 0.09 rg 50 470 Td (REPOSITORIO PUBLICO) Tj ET
+BT /F1 10 Tf 0.35 0.40 0.36 rg 50 450 Td (GitHub, GitLab ou outro servico com o codigo-fonte) Tj ET
+0.70 0.75 0.68 RG 50 431 m 545 431 l S
+BT /F2 11 Tf 0.08 0.13 0.09 rg 50 396 Td (APLICACAO PUBLICADA) Tj ET
+BT /F1 10 Tf 0.35 0.40 0.36 rg 50 376 Td (Link publico para acessar a aplicacao funcionando) Tj ET
+0.70 0.75 0.68 RG 50 357 m 545 357 l S
+0.92 0.96 0.91 rg 50 273 495 54 re f
+BT /F2 10 Tf 0.18 0.34 0.22 rg 63 305 Td (ANTES DE ENVIAR) Tj ET
+BT /F1 10 Tf 0.17 0.20 0.17 rg 63 286 Td (Preencha nome e links. Salve ou exporte este documento como PDF.) Tj ET
+0.75 0.81 0.74 RG 0.7 w 50 52 m 545 52 l S
+BT /F1 8 Tf 0.35 0.40 0.36 rg 50 35 Td (Pokedex - Field Notes  |  Modelo de entrega) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobjxref
+0 7
+0000000000 65535 f 
+0000000014 00000 n 
+0000000062 00000 n 
+0000000118 00000 n 
+0000000253 00000 n 
+0000000349 00000 n 
+0000002171 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2272
+%%EOF
