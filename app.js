@@ -6,6 +6,7 @@ const typeNames = { normal:'Normal', fire:'Fogo', water:'Água', electric:'Elét
 const cleanText = (value) => value.replace(/-/g, ' ');
 const portugueseName = (items) => items?.find((item) => item.language.name === 'pt')?.name;
 const portugueseGenus = (items) => items?.find((item) => item.language.name === 'pt')?.genus;
+const categoryTranslations = { 'Seed Pokémon':'Pokémon Semente', 'Lizard Pokémon':'Pokémon Lagarto', 'Tiny Turtle Pokémon':'Pokémon Tartaruga Pequena', 'Mouse Pokémon':'Pokémon Rato', 'Balloon Pokémon':'Pokémon Balão', 'Duck Pokémon':'Pokémon Pato', 'Shadow Pokémon':'Pokémon Sombra', 'Evolution Pokémon':'Pokémon Evolução', 'Genetic Pokémon':'Pokémon Genético', 'Sun Pokémon':'Pokémon Sol', 'Diving Pokémon':'Pokémon Mergulho', 'Aura Pokémon':'Pokémon Aura' };
 const statNames = { hp:'HP', attack:'Ataque', defense:'Defesa', 'special-attack':'Ataque especial', 'special-defense':'Defesa especial', speed:'Velocidade' };
 const fieldNotes = {
   1: 'O Bulbasaur carrega uma semente nas costas. Ela vai crescendo conforme ele aproveita a luz do sol.',
@@ -50,7 +51,8 @@ async function searchPokemon(query) {
     if (speciesResult.status === 'fulfilled') {
       const species = speciesResult.value;
       speciesName = portugueseName(species.names) || speciesName;
-      category = portugueseGenus(species.genera) || '';
+      const englishCategory = species.genera?.find((item) => item.language.name === 'en')?.genus;
+      category = portugueseGenus(species.genera) || categoryTranslations[englishCategory] || englishCategory || '';
       const entry = species.flavor_text_entries.find((item) => item.language.name === 'pt');
       if (entry) flavor = entry.flavor_text.replace(/[\n\f]/g, ' ').replace(/\s+/g, ' ');
     }
