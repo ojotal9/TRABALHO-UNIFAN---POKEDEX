@@ -5,6 +5,8 @@ const card = document.querySelector('#pokemon-card');
 const typeNames = { normal:'Normal', fire:'Fogo', water:'Água', electric:'Elétrico', grass:'Planta', ice:'Gelo', fighting:'Lutador', poison:'Veneno', ground:'Terra', flying:'Voador', psychic:'Psíquico', bug:'Inseto', rock:'Pedra', ghost:'Fantasma', dragon:'Dragão', dark:'Noturno', steel:'Aço', fairy:'Fada' };
 const cleanText = (value) => value.replace(/-/g, ' ');
 const portugueseName = (items) => items?.find((item) => item.language.name === 'pt')?.name;
+const portugueseGenus = (items) => items?.find((item) => item.language.name === 'pt')?.genus;
+const statNames = { hp:'HP', attack:'Ataque', defense:'Defesa', 'special-attack':'Ataque especial', 'special-defense':'Defesa especial', speed:'Velocidade' };
 const fieldNotes = {
   1: 'O Bulbasaur carrega uma semente nas costas. Ela vai crescendo conforme ele aproveita a luz do sol.',
   4: 'A chama na cauda do Charmander acompanha sua energia. É um detalhe que chama atenção logo de cara.',
@@ -39,6 +41,7 @@ async function searchPokemon(query) {
     const pokemon = await response.json();
     let flavor = '';
     let speciesName = cleanText(pokemon.name);
+    let category = '';
     let localizedAbilities = {};
     const [speciesResult, ...abilityResults] = await Promise.allSettled([
       fetch(pokemon.species.url).then((result) => result.ok ? result.json() : Promise.reject()),
@@ -47,6 +50,7 @@ async function searchPokemon(query) {
     if (speciesResult.status === 'fulfilled') {
       const species = speciesResult.value;
       speciesName = portugueseName(species.names) || speciesName;
+      category = portugueseGenus(species.genera) || '';
       const entry = species.flavor_text_entries.find((item) => item.language.name === 'pt');
       if (entry) flavor = entry.flavor_text.replace(/[\n\f]/g, ' ').replace(/\s+/g, ' ');
     }
@@ -56,14 +60,14 @@ async function searchPokemon(query) {
       localizedAbilities[ability.name] = portugueseName(names) || cleanText(ability.name);
     });
     flavor = fieldNotes[pokemon.id] || flavor || fallbackDescription(pokemon, speciesName);
-    renderPokemon(pokemon, flavor, speciesName, localizedAbilities);
+    renderPokemon(pokemon, flavor, speciesName, localizedAbilities, category);
   } catch (error) {
     statusBox.className = 'status error';
     statusBox.textContent = error instanceof TypeError ? 'Não foi possível conectar. Verifique sua internet e tente de novo.' : error.message;
   }
 }
 
-function renderPokemon(pokemon, flavor, speciesName, localizedAbilities) {
+function renderPokemon(pokemon, flavor, speciesName, localizedAbilities, category) {
   const image = pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default;
   document.querySelector('#pokemon-image').src = image || '';
   document.querySelector('#pokemon-image').alt = image ? `Ilustração de ${speciesName}` : 'Imagem indisponível';
@@ -72,11 +76,21 @@ function renderPokemon(pokemon, flavor, speciesName, localizedAbilities) {
   document.querySelector('#record-number').textContent = String(pokemon.id).padStart(3, '0');
   document.querySelector('#art-number').textContent = String(pokemon.id).padStart(3, '0');
   document.querySelector('#pokemon-flavor').textContent = flavor;
+  document.querySelector('#pokemon-category').textContent = category || '—';
   document.querySelector('#pokemon-height').textContent = `${(pokemon.height / 10).toFixed(1)} m`;
   document.querySelector('#pokemon-weight').textContent = `${(pokemon.weight / 10).toFixed(1)} kg`;
   document.querySelector('#pokemon-xp').textContent = pokemon.base_experience ?? '—';
   document.querySelector('#type-list').replaceChildren(...pokemon.types.map(({ type }) => {
     const tag = document.createElement('span'); tag.className = 'type-tag'; tag.textContent = typeNames[type.name] || type.name; return tag;
+  }));
+  document.querySelector('#stats-list').replaceChildren(...pokemon.stats.map(({ base_stat, stat }) => {
+    const row = document.createElement('div'); row.className = 'stat-row'; row.setAttribute('role', 'listitem');
+    const label = document.createElement('span'); label.textContent = statNames[stat.name] || cleanText(stat.name);
+    const bar = document.createElement('div'); bar.className = 'stat-bar'; bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-label', label.textContent); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '255'); bar.setAttribute('aria-valuenow', String(base_stat));
+    const fill = document.createElement('span'); fill.style.width = `${Math.min(base_stat / 255 * 100, 100)}%`; bar.append(fill);
+    const value = document.createElement('strong'); value.textContent = String(base_stat);
+    row.append(label, bar, value); return row;
   }));
   document.querySelector('#ability-list').replaceChildren(...pokemon.abilities.map(({ ability, is_hidden }) => {
     const tag = document.createElement('span'); tag.className = 'ability-tag'; tag.textContent = `${localizedAbilities[ability.name] || cleanText(ability.name)}${is_hidden ? ' (oculta)' : ''}`; return tag;
