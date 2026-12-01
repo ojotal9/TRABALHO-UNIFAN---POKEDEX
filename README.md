@@ -1,25 +1,23 @@
-﻿# Pokédex — Field Notes
+# Pokédex
 
-Aplicação web responsiva que consulta a [PokéAPI](https://pokeapi.co/) para buscar Pokémon por nome ou número. Mostra imagem, tipos, descrição, altura, peso, experiência base e habilidades.
+Uma Pokédex para explorar Pokémon sem complicação. Pesquise pelo nome ou número para ver a imagem, os tipos, as habilidades, a altura, o peso e uma curiosidade. Os dados vêm da [PokéAPI](https://pokeapi.co/).
 
-## Executar localmente
+## Como abrir
 
-Abra `index.html` diretamente no navegador. A página usa um modo compatível com arquivos locais e carrega como módulo ES6 quando hospedada. A pesquisa precisa de conexão com a internet para consultar a PokéAPI.
+Abra o arquivo `index.html` no navegador. Para pesquisar, precisa estar conectado à internet, porque as fichas vêm da PokéAPI.
 
 ## Modelo de entrega
 
-O arquivo `modelo-entrega.pdf` está pronto para baixar e preencher à mão. Se preferir digitar, abra `modelo-entrega.html`; os campos ficam salvos no navegador e você pode imprimir em PDF.
+O PDF pode ser preenchido à mão. Se preferir digitar, abra `modelo-entrega.html`: os campos ficam salvos no navegador e você pode imprimir a página em PDF.
 
-## Publicar
+## Sobre o projeto
 
-O projeto é estático e pode ser publicado no GitHub Pages, Netlify ou Vercel. Crie um repositório público com estes arquivos, publique a pasta e copie os dois links para o modelo de entrega.
+A página já está no ar: [abrir a Pokédex](https://trabalho-unifan-pokedex.vercel.app/). Os arquivos deste projeto estão no repositório GitHub conectado à Vercel.
 
 ## Tecnologias
 
-HTML semântico, CSS Grid/Flexbox e media queries, JavaScript ES modules, `fetch` com `async/await`, tratamento de erros, acessibilidade com labels e status anunciado por leitor de tela.
+A página usa HTML semântico e CSS com Grid, Flexbox e ajustes para telas menores. O JavaScript busca os dados com `fetch` e `async/await`, atualiza a ficha na tela e avisa quando está carregando ou quando algo dá errado.
 
 ## API
 
-PokéAPI v2 (`/pokemon/{id or name}` e endpoint de espécie para descrição). A API pública não exige chave.
-
-
+A PokéAPI v2 fornece os dados das espécies e dos Pokémon. Ela é pública e não exige chave de acesso.

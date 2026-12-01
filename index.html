@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0e">
-  <meta name="description" content="Explore Pokémon com dados da PokéAPI.">
-  <title>Pokédex — Campo de pesquisa</title>
+  <meta name="description" content="Procure um Pokémon pelo nome ou número e confira sua ficha.">
+  <title>Pokédex — Qual Pokémon vamos pesquisar?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,26 +15,26 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Pokédex, início"><span class="brand-mark" aria-hidden="true">◉</span> POKÉDEX <span class="brand-sub">/ CADERNO DE CAMPO</span></a>
-    <span class="top-note"><span class="live-dot"></span> GUIA DE TREINADOR</span>
+    <span class="top-note"><span class="live-dot"></span> SUA POKÉDEX</span>
   </header>
   <main id="inicio">
     <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">01 — GUIA DE CAMPO DIGITAL</p>
-      <h1 id="page-title">O mundo Pokémon,<br><em>ao seu alcance.</em></h1>
-      <p class="lede">Pesquise uma espécie pelo nome ou número e descubra seus tipos, habilidades e características.</p>
+      <p class="eyebrow">VAMOS COMEÇAR</p>
+      <h1 id="page-title">Qual Pokémon<br><em>você quer conhecer?</em></h1>
+      <p class="lede">Digite o nome ou o número e veja a ficha: tipos, habilidades, medidas e mais algumas curiosidades.</p>
       <form id="search-form" class="search-form" role="search">
         <label class="sr-only" for="pokemon-search">Nome ou número do Pokémon</label>
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input id="pokemon-search" name="pokemon" type="search" placeholder="Ex.: pikachu ou 25" autocomplete="off" required>
-        <button type="submit">PESQUISAR <span aria-hidden="true">↗</span></button>
+        <button type="submit">BUSCAR <span aria-hidden="true">↗</span></button>
       </form>
       <div class="suggestions" aria-label="Sugestões">
-        <span>EXPERIMENTE</span><button type="button" data-search="bulbasaur">bulbasaur</button><button type="button" data-search="25">#025</button><button type="button" data-search="eevee">eevee</button>
+        <span>PARA COMEÇAR</span><button type="button" data-search="bulbasaur">bulbasaur</button><button type="button" data-search="25">#025</button><button type="button" data-search="eevee">eevee</button>
       </div>
     </section>
     <section class="discover-section" aria-labelledby="discover-title">
-      <div class="section-heading"><div><p class="eyebrow">02 — SELEÇÃO DO PESQUISADOR</p><h2 id="discover-title">Comece por aqui.</h2></div><span class="index-label">12 ESPÉCIES</span></div>
-      <p class="discover-intro">Escolha um Pokémon para abrir sua ficha completa.</p>
+      <div class="section-heading"><div><p class="eyebrow">ALGUMAS SUGESTÕES</p><h2 id="discover-title">Olha quem está por aqui.</h2></div><span class="index-label">12 POKÉMON</span></div>
+      <p class="discover-intro">Clique em um deles para ver a ficha, ou pesquise qualquer outro pelo nome ou número.</p>
       <div class="pokemon-grid">
         <button class="pokemon-tile" type="button" data-search="bulbasaur"><span class="tile-number">#001</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" loading="lazy"><span class="tile-name">Bulbasaur</span></button>
         <button class="pokemon-tile" type="button" data-search="charmander"><span class="tile-number">#004</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="" loading="lazy"><span class="tile-name">Charmander</span></button>
@@ -49,10 +49,11 @@
         <button class="pokemon-tile" type="button" data-search="lugia"><span class="tile-number">#249</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="" loading="lazy"><span class="tile-name">Lugia</span></button>
         <button class="pokemon-tile" type="button" data-search="lucario"><span class="tile-number">#448</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png" alt="" loading="lazy"><span class="tile-name">Lucario</span></button>
       </div>
-    </section>    <section class="result-section" aria-labelledby="result-heading">
-      <div class="section-heading"><p class="eyebrow">03 — REGISTRO</p><span class="index-label">Nº <span id="record-number">---</span></span></div>
-      <h2 id="result-heading" class="sr-only">Resultado da pesquisa</h2>
-      <div id="status" class="status" role="status" aria-live="polite">Escolha uma sugestão ou pesquise um Pokémon para começar.</div>
+    </section>
+    <section class="result-section" aria-labelledby="result-heading">
+      <div class="section-heading"><p class="eyebrow">FICHA DO POKÉMON</p><span class="index-label">Nº <span id="record-number">---</span></span></div>
+      <h2 id="result-heading" class="sr-only">Ficha do Pokémon pesquisado</h2>
+      <div id="status" class="status" role="status" aria-live="polite">Pesquise um Pokémon para ver a ficha dele por aqui.</div>
       <article id="pokemon-card" class="pokemon-card" hidden>
         <div class="pokemon-art"><div class="art-grid" aria-hidden="true"></div><img id="pokemon-image" alt="" src=""><span class="art-caption">POKÉMON / <span id="art-number">---</span></span></div>
         <div class="pokemon-info"><div class="name-line"><div><p class="eyebrow">ESPÉCIE IDENTIFICADA</p><h3 id="pokemon-name"></h3></div><span class="number-badge" id="number-badge">#000</span></div>
@@ -63,7 +64,7 @@
         </div>
       </article>
     </section>
-    <footer><span>FEITO PARA EXPLORAR.</span><span><a href="modelo-entrega.html">MODELO DE ENTREGA</a> · FONTE: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a></span></footer>
+    <footer><span>DIVIRTA-SE EXPLORANDO.</span><span><a href="modelo-entrega.html">SOBRE O PROJETO</a> · DADOS: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a></span></footer>
   </main>
 </body>
 </html>

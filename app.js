@@ -6,22 +6,22 @@ const typeNames = { normal:'Normal', fire:'Fogo', water:'Água', electric:'Elét
 const cleanText = (value) => value.replace(/-/g, ' ');
 const portugueseName = (items) => items?.find((item) => item.language.name === 'pt')?.name;
 const fieldNotes = {
-  1: 'Bulbasaur começa a vida com uma semente nas costas. Ela cresce enquanto o Pokémon aproveita a luz do sol.',
-  4: 'Charmander tem uma chama na ponta da cauda, que acompanha seu estado e sua energia.',
-  7: 'Squirtle pode se recolher no casco para se proteger e lançar jatos de água com precisão.',
-  25: 'Pikachu guarda eletricidade nas bochechas e a libera em descargas quando precisa se defender.',
-  39: 'Jigglypuff é conhecido pelo canto melodioso, capaz de embalar quem o escuta até o sono.',
-  54: 'Psyduck convive com dores de cabeça que, quando se intensificam, despertam seus poderes psíquicos.',
-  94: 'Gengar prefere lugares escuros e é conhecido por se aproximar silenciosamente pelas sombras.',
-  133: 'Eevee tem características que permitem diferentes caminhos de evolução conforme as condições ao seu redor.',
-  150: 'Mewtwo possui grandes capacidades psíquicas e costuma manter distância de outras criaturas.',
-  196: 'Espeon percebe mudanças no ambiente e usa a joia da testa para concentrar sua energia psíquica.',
-  249: 'Lugia vive longe de áreas habitadas; seus movimentos poderosos podem agitar o mar e o vento.',
-  448: 'Lucario percebe a aura ao redor e consegue usá-la para notar a presença e os movimentos de outros seres.'
+  1: 'O Bulbasaur carrega uma semente nas costas. Ela vai crescendo conforme ele aproveita a luz do sol.',
+  4: 'A chama na cauda do Charmander acompanha sua energia. É um detalhe que chama atenção logo de cara.',
+  7: 'Quando precisa se proteger, o Squirtle se esconde no casco. De lá, também consegue lançar jatos de água.',
+  25: 'O Pikachu guarda eletricidade nas bochechas e solta descargas quando precisa se defender.',
+  39: 'O Jigglypuff canta tão suavemente que quem escuta pode acabar pegando no sono.',
+  54: 'O Psyduck vive com dor de cabeça. Quando ela aperta, seus poderes psíquicos aparecem com mais força.',
+  94: 'O Gengar gosta de lugares escuros e pode surgir de repente, saindo das sombras.',
+  133: 'O Eevee pode evoluir de várias maneiras. O caminho depende das condições ao redor dele.',
+  150: 'O Mewtwo tem poderes psíquicos impressionantes e costuma preferir ficar na dele.',
+  196: 'O Espeon percebe mudanças ao redor e concentra sua energia psíquica na joia da testa.',
+  249: 'O Lugia vive longe das cidades. Seus movimentos são tão fortes que podem agitar o mar e o vento.',
+  448: 'O Lucario sente a aura ao redor para perceber a presença e os movimentos de outros seres.'
 };
 const fallbackDescription = (pokemon, speciesName) => {
   const types = pokemon.types.map(({ type }) => typeNames[type.name] || type.name).join(' e ');
-  return `${speciesName} é um Pokémon do tipo ${types}. Nesta ficha, mede ${(pokemon.height / 10).toFixed(1)} m e pesa ${(pokemon.weight / 10).toFixed(1)} kg.`;
+  return `${speciesName} é do tipo ${types}. Ele mede ${(pokemon.height / 10).toFixed(1)} m e pesa ${(pokemon.weight / 10).toFixed(1)} kg.`;
 };
 
 async function searchPokemon(query) {
@@ -29,7 +29,7 @@ async function searchPokemon(query) {
   if (!normalized) return;
   card.hidden = true;
   statusBox.className = 'status loading';
-  statusBox.textContent = `Buscando ${normalized} na PokéAPI…`;
+  statusBox.textContent = `Procurando ${normalized} na PokéAPI…`;
   try {
     const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(normalized)}`);
     if (!response.ok) {
